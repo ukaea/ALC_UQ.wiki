@@ -36,7 +36,12 @@ docker build -t vvebuq .
 docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/dakota_user_interface/ -p 8080:80 -d vvebuq
 ```
 
-Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This enables the access of this local directory where things get shared with other containers later on. Then, you can access the web-page by going to:
+Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This means you need to make sure the paths in the last command are correct:
+```
+/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
+/root/ALC_UQ/user_interface/
+```
+This enables the access of these local directory where things get shared with various containers later on. Then, you can access the web-page by going to:
 
 ```
 <IP-address>:8080/
