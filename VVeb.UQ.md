@@ -29,6 +29,7 @@ Then, build and store the container image for your code. Or, do it with the prov
 ```
 cd www/interfaces/example_user_workflow/
 docker build -t username/vvuq_example:latest .
+docker login
 docker push username/vvuq_example:latest
 cd -
 ```
