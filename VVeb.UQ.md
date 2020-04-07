@@ -7,7 +7,7 @@ The `Dockerfile` of the main app was built by combining two other different case
 * Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
 * Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
 
-### Intall Docker
+### Install Docker
 Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 at the moment, but it is definitely possible, using:
 
 ```
