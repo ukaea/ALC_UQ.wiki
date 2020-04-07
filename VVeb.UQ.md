@@ -18,14 +18,15 @@ apt-cache policy docker-ce
 sudo apt-get install -y docker-ce
 ```
 
-### Build ALC-UQ git repo
-Get the code:
+### Get ALC-UQ git repo
+Clone the code:
 ```
 git clone https://github.com/ukaea/ALC_UQ.git
 cd ALC_UQ/VVeb.UQ/
 ```
 
-Then, build and store the container image for your code. Or, do it with the provided example:
+### Register Docker image of user-code
+Build and store the container image for your code. Or, do it with the provided example:
 ```
 cd www/interfaces/example_user_workflow/
 docker build -t username/vvuq_example:latest .
@@ -33,9 +34,13 @@ docker login -u username
 docker push username/vvuq_example:latest
 cd -
 ```
-This is the image name that you will need to provide once inside the app.
+This is the image name that you will need to provide once inside the app.<br/>
+Please have a look at the Docker file in this directory.<br/>
+It needs to store the code in a certain directory which is required by the app.
 
-Then, build the Dakota container image:
+### Build Docker image for Dakota
+The Dakota image will be used to launch a container inside the app.<br/>
+Note that this docker-build needs to download the Dakota software zipfile, which may take a while. 
 ```
 cd dakota_container/
 docker build -t dakota_image .
@@ -43,7 +48,8 @@ cd -
 ```
 Note: the Dakota image needs to be called 'dakota_image'.
 
-Then, build and run the app containers as:
+### Build and run the app
+Before building the app, we need to store the run-directory inside the config-file:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
 docker build -t vvebuq .
@@ -55,10 +61,14 @@ Note: you can change the image name 'vvebuq' of the main app to whatever you wis
 /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
 /root/ALC_UQ/user_interface/
 ```
-This enables the access of these local directory where things get shared with various containers later on. Then, you can access the web-page by going to:
+This enables the access of these local directories where things get shared with various containers later on.<br/>
+The `user_interface` is a python module that simplifies all interactions with Dakota, such that the user only needs to provide largely simplified inputs to the app, which takes care of feeding Dakota all the information it needs.<br/>
+Please see here for more details:<br/>
+https://github.com/ukaea/ALC_UQ/tree/master/user_interface
 
+### Use the app
+Finally, you can access the web-page by going to:
 ```
 <IP-address>:8080/
 ```
-
 Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
