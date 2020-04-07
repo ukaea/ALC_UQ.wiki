@@ -36,7 +36,8 @@ cd -
 ```
 This is the image name that you will need to provide once inside the app.<br/>
 Please have a look at the Docker file in this directory.<br/>
-It needs to store the code in a certain directory which is required by the app.
+It needs to store the code in a certain directory which is required by the app.<br/>
+In addition, if you choose to use this example user-code, look at the file user_code.py, there is a parameter called `file_type`. This can be changed between `csv` and `netcdf`, but obviously this needs to be coherent with the input file-type you will feed to the app once running (ie. don't use `csv` in the user-code and then `netcdf` format for the input...)
 
 ### Build Docker image for Dakota
 The Dakota image will be used to launch a container inside the app.<br/>
