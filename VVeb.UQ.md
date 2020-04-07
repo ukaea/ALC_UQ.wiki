@@ -21,8 +21,8 @@ sudo apt-get install -y docker-ce
 ### Build ALC-UQ git repo
 Get the code:
 ```
-cd ALC_UQ/VVeb.UQ/
 git clone https://github.com/ukaea/ALC_UQ.git
+cd ALC_UQ/VVeb.UQ/
 ```
 
 Then, build and store the container image for your code. Or, do it with the provided example:
