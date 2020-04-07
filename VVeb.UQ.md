@@ -40,7 +40,8 @@ It needs to store the code in a certain directory which is required by the app.
 
 ### Build Docker image for Dakota
 The Dakota image will be used to launch a container inside the app.<br/>
-Note that this docker-build needs to download the Dakota software zipfile, which may take a while. 
+Note that this docker-build needs to download the Dakota software zipfile, which may take a while.<br/>
+(At STFC, sometimes this download step just hangs, then just ctrl-C and retry command).
 ```
 cd dakota_container/
 docker build -t dakota_image .
