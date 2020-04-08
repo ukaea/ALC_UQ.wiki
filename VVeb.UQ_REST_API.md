@@ -46,20 +46,13 @@ curl -X GET http://<IP-address>:8080/php/list_runs.php
 ```
 
 ### Remove containers belonging to a run
-To do this, look at the folders inside the running directory:
+This will stop and delete all docker containers belonging to a specified run named `run_name`:
 ```
-ls VVebUQ_runs/
-```
-This will contain folders for each run you have launched, for example, a folder named<br/>
-`workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest`.<br/>
-Copy that name while replacing the initial `workdir` with `VVebUQ_CONTAINER`.<br/>
-To remove the containers belonging to this run, simply execute:
-```
-for i in `docker ps -aqf name=VVebUQ_CONTAINER_8-April-2020---12-33-54_spamela2_vvuq_example_latest --format="{{.ID}}"` ; do docker rm -f $i ; done
+curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run.php
 ```
 
 ### Remove data belonging to a run
-To remove the data corresponding to a run, simply remove that directory:
+Similarly, to remove all the data corresponding to a run, simply:
 ```
-rm -rf VVebUQ_runs/workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest
+curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run_data.php
 ```
