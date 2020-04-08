@@ -29,3 +29,15 @@ curl -F 'fileToUpload[]=@/root/ALC_UQ/VVeb.UQ/www/example_user_workflow/input_mc
 ```
 
 ### Launch the run
+
+### Remove containers belonging to a run
+To do this, look at the folders inside the running directory:
+```
+ls VVebUQ_runs/
+```
+This will contain folders for each run you have launched, for example, a folder named `workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest`.<br/>
+Copy that name while replacing the initial `workdir` with `VVebUQ_CONTAINER`.<br/>
+To remove the containers belonging to this run, simply execute:
+```
+for i in `docker ps -aqf name=VVebUQ_CONTAINER_8-April-2020---12-33-54_spamela2_vvuq_example_latest --format="{{.ID}}"` ; do docker rm -f $i ; done
+```
