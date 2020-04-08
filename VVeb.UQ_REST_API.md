@@ -57,6 +57,12 @@ To download the entire data produced by a run, into a file named `run_data.zip`,
 curl -X POST -d 'run_name=run_name' --output run_data.zip http://<IP-address>:8080/php/download_run.php
 ```
 
+### Download selected files from run
+If you do not want to download the entire run, you can download only specific files and/or folders, using the command:
+```
+curl -X POST -d 'run_name=run_name&files[]=filename1.txt&files[]=filename2&files[]=foldername' --output run_data.zip http://<IP-address>:8080/php/download_run_files.php
+```
+
 ### Remove containers belonging to a run
 This will stop and delete all docker containers belonging to a specified run named `run_name`:
 ```
