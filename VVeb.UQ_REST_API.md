@@ -1,76 +1,20 @@
-## Running a web front-end for Dakota
+## Installing required Docker images
 
-This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
-We embed Dakota as a container, which then deploys other containers for each job (instead of just parallelising with MPI).<br/>
-
-The `Dockerfile` of the main app was built by combining two other different cases, namely Apache2-PHP and Docker-in-Docker. The original Dockerfiles can be found in
-* Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
-* Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
-
-### Install Docker
-Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 at the moment, but it is definitely possible, using:
-
+If you haven't done so already, you need to build or pull the images for Dakota and the user code.<br/>
+User code:
 ```
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable edge test"
-sudo apt-get update
-apt-cache policy docker-ce
-sudo apt-get install -y docker-ce
-```
-
-### Get ALC-UQ git repo
-Clone the code:
-```
-git clone https://github.com/ukaea/ALC_UQ.git
-cd ALC_UQ/VVeb.UQ/
-```
-
-### Register Docker image of user-code
-Build and store the container image for your code. Or, do it with the provided example:
-```
-cd www/interfaces/example_user_workflow/
+cd www/example_user_workflow/
 docker build -t username/vvuq_example:latest .
-docker login -u username
-docker push username/vvuq_example:latest
 cd -
 ```
-This is the image name that you will need to provide once inside the app.<br/>
-Please have a look at the Docker file in this directory.<br/>
-It needs to store the code in a certain directory which is required by the app.<br/>
-In addition, if you choose to use this example user-code, look at the file user_code.py, there is a parameter called `file_type`. This can be changed between `csv` and `netcdf`, but obviously this needs to be coherent with the input file-type you will feed to the app once running (ie. don't use `csv` in the user-code and then `netcdf` format for the input...)
-
-### Build Docker image for Dakota
-The Dakota image will be used to launch a container inside the app.<br/>
-Note that this docker-build needs to download the Dakota software zipfile, which may take a while.<br/>
-(At STFC, sometimes this download step just hangs, then just ctrl-C and retry command).
+And Dakota:
 ```
 cd dakota_container/
 docker build -t dakota_image .
 cd -
 ```
-Note: the Dakota image needs to be called 'dakota_image'.
 
-### Build and run the app
-Before building the app, we need to store the run-directory inside the config-file:
+Then, you need to launch the Dakota container with the correct set up of work-directories:
 ```
-echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t vvebuq .
-docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/dakota_user_interface/ -p 8080:80 -d vvebuq
+docker container run --privileged --name dakota_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/dakota_user_interface/ -id dakota_image';
 ```
-
-Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This means you need to make sure the paths in the last command are correct:
-```
-/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
-/root/ALC_UQ/user_interface/
-```
-This enables the access of these local directories where things get shared with various containers later on.<br/>
-The `user_interface` is a python module that simplifies all interactions with Dakota, such that the user only needs to provide largely simplified inputs to the app, which takes care of feeding Dakota all the information it needs.<br/>
-Please see here for more details:<br/>
-https://github.com/ukaea/ALC_UQ/tree/master/user_interface
-
-### Use the app
-Finally, you can access the web-page by going to:
-```
-<IP-address>:8080/
-```
-Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
