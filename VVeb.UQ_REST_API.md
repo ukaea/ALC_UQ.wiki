@@ -45,6 +45,12 @@ This command will give you a list of all the previous runs you've launched. Thes
 curl -X GET http://<IP-address>:8080/php/list_runs.php
 ```
 
+### List data contained inside a run
+This will show you how many containers have been launched inside a run, and what files+folders the run-dir of a container includes (assuming all containers include the same files+folders).
+```
+curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/list_run_files.php
+```
+
 ### Remove containers belonging to a run
 This will stop and delete all docker containers belonging to a specified run named `run_name`:
 ```
