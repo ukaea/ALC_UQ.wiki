@@ -28,7 +28,7 @@ cd ALC_UQ/VVeb.UQ/
 ### Register Docker image of user-code
 Build and store the container image for your code. Or, do it with the provided example:
 ```
-cd www/interfaces/example_user_workflow/
+cd www/example_user_workflow/
 docker build -t username/vvuq_example:latest .
 docker login -u username
 docker push username/vvuq_example:latest
