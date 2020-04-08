@@ -24,4 +24,6 @@ Now you should have everything required to use the REST-API.
 Here is the list of functions provided.
 
 * Upload an input file
+```
 curl -F 'fileToUpload[]=@/root/ALC_UQ/VVeb.UQ/www/example_user_workflow/input_mc.csv' http://<IP-address>:8080/php/upload.php
+```
