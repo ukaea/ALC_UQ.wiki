@@ -1,7 +1,3 @@
-## Running the App from command line
-
-* [[VVeb.UQ_REST_API]]
-
 ## Running a web front-end for Dakota
 
 This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
@@ -78,3 +74,8 @@ Finally, you can access the web-page by going to:
 <IP-address>:8080/
 ```
 Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
+
+## Running the App from command line
+
+* [[VVeb.UQ_REST_API]]
+
