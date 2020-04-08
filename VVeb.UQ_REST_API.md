@@ -34,17 +34,18 @@ To launch a run, use this command:
 curl -X POST -d 'docker_image_run=spamela2/vvuq_example:latest&n_cpu=3&input_file_name=input_mc.csv&input_file_type=csv' http://<IP-address>:8080/php/create_runs.php
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
-`docker_image_run`: name of the user-code docker image
-`n_cpu`: number of cores available on your machine (to launch many containers at once)
-`input_file_name`: name of the input file containing the values and errors to be sampled
-`input_file_type`: can be either `csv` or `nc` (for netcdf).
+`docker_image_run`: name of the user-code docker image<br/>
+`n_cpu`: number of cores available on your machine (to launch many containers at once)<br/>
+`input_file_name`: name of the input file containing the values and errors to be sampled<br/>
+`input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
 
 ### Remove containers belonging to a run
 To do this, look at the folders inside the running directory:
 ```
 ls VVebUQ_runs/
 ```
-This will contain folders for each run you have launched, for example, a folder named `workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest`.<br/>
+This will contain folders for each run you have launched, for example, a folder named<br/>
+`workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest`.<br/>
 Copy that name while replacing the initial `workdir` with `VVebUQ_CONTAINER`.<br/>
 To remove the containers belonging to this run, simply execute:
 ```
