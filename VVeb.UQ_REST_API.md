@@ -51,6 +51,12 @@ This will show you how many containers have been launched inside a run, and what
 curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/list_run_files.php
 ```
 
+### Download run data
+To download the entire data produced by a run, into a file named `run_data.zip`, use the command:
+```
+curl -X POST -d 'run_name=run_name' --output run_data.zip http://<IP-address>:8080/php/download_run.php
+```
+
 ### Remove containers belonging to a run
 This will stop and delete all docker containers belonging to a specified run named `run_name`:
 ```
