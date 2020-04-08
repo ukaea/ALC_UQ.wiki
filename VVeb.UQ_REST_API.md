@@ -29,6 +29,15 @@ curl -F 'fileToUpload[]=@/root/ALC_UQ/VVeb.UQ/www/example_user_workflow/input_mc
 ```
 
 ### Launch the run
+To launch a run, use this command:
+```
+curl -X POST -d 'docker_image_run=spamela2/vvuq_example:latest&n_cpu=3&input_file_name=input_mc.csv&input_file_type=csv' http://<IP-address>:8080/php/create_runs.php
+```
+where you will need to replace the corresponding entries for the parameters:<br/>
+`docker_image_run`: name of the user-code docker image
+`n_cpu`: number of cores available on your machine (to launch many containers at once)
+`input_file_name`: name of the input file containing the values and errors to be sampled
+`input_file_type`: can be either `csv` or `nc` (for netcdf).
 
 ### Remove containers belonging to a run
 To do this, look at the folders inside the running directory:
@@ -40,4 +49,10 @@ Copy that name while replacing the initial `workdir` with `VVebUQ_CONTAINER`.<br
 To remove the containers belonging to this run, simply execute:
 ```
 for i in `docker ps -aqf name=VVebUQ_CONTAINER_8-April-2020---12-33-54_spamela2_vvuq_example_latest --format="{{.ID}}"` ; do docker rm -f $i ; done
+```
+
+### Remove data belonging to a run
+To remove the data corresponding to a run, simply remove that directory:
+```
+rm -rf VVebUQ_runs/workdir_8-April-2020---12-33-54_spamela2_vvuq_example_latest
 ```
