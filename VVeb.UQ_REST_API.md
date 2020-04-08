@@ -39,6 +39,12 @@ where you will need to replace the corresponding entries for the parameters:<br/
 `input_file_name`: name of the input file containing the values and errors to be sampled<br/>
 `input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
 
+### List previous runs
+This command will give you a list of all the previous runs you've launched. These are typically tagged with the date/time of the launch, as well as the user-code docker image name:
+```
+curl -X GET http://<IP-address>:8080/php/list_runs.php
+```
+
 ### Remove containers belonging to a run
 To do this, look at the folders inside the running directory:
 ```
