@@ -1,3 +1,7 @@
+## Running the App from command line
+
+* [[VVeb.UQ_REST_API]]
+
 ## Running a web front-end for Dakota
 
 This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
