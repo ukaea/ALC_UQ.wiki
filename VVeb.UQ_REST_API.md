@@ -28,16 +28,23 @@ Here is the list of functions provided.<br/>
 curl -F 'fileToUpload[]=@/root/ALC_UQ/VVeb.UQ/www/example_user_workflow/input_mc.csv' http://<IP-address>:8080/php/upload.php
 ```
 
+### Upload a zipped data input file (optional)
+Note this needs to be a ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
+```
+curl -F 'dataFileToUpload[]=@/path/to/your/data_input.zip' http://<IP-address>:8080/php/upload_data_file.php
+```
+
 ### Launch the run
 To launch a run, use this command:
 ```
-curl -X POST -d 'docker_image_run=spamela2/vvuq_example:latest&n_cpu=3&input_file_name=input_mc.csv&input_file_type=csv' http://<IP-address>:8080/php/create_runs.php
+curl -X POST -d 'docker_image_run=spamela2/vvuq_example:latest&n_cpu=3&input_file_name=input_mc.csv&input_file_type=csv&input_data_file_name=data_input.zip' http://<IP-address>:8080/php/create_runs.php
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
 `n_cpu`: number of cores available on your machine (to launch many containers at once)<br/>
 `input_file_name`: name of the input file containing the values and errors to be sampled<br/>
 `input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
+`input_data_file_name`: name of the zipped data input file containing additional inputs for your run (needs to be "none" if not used!).<br/>
 
 ### List previous runs
 This command will give you a list of all the previous runs you've launched. These are typically tagged with the date/time of the launch, as well as the user-code docker image name:
