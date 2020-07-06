@@ -14,6 +14,10 @@ https://github.com/ukaea/ALC_UQ/raw/master/VVeb.UQ/mini_presentation_slides.pdf
 
 There are several areas where developments are desirable:<br/>
 
+1. User-defined number of cores:<br/>
+At the moment, the app just uses the cores that are available on the VM the app runs on.<br/>
+The user should be able to specify the number of cores for each container (note: this may become automatic with Prominence).
+
 1. Alternative UQ software:<br/>
 At the moment, the app only uses Dakota, but the interface is made in a modular way, such that plugging in other tools would be relatively straight forward (eg. VECMA: https://www.vecma.eu/)
 
