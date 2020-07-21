@@ -72,7 +72,7 @@ cd -
 Note: the Dakota image needs to be called 'dakota_image'.
 
 ### Build and run the app
-Before building the app, we need to store the run-directory inside the config-file:
+Before building the app, we need to store the run-directory inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
 docker build -t vvebuq .
