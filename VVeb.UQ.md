@@ -94,7 +94,7 @@ Finally, you can access the web-page by going to:
 ```
 <IP-address>:8080/
 ```
-Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
+Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules. Here is a screenshot of what the web-front should look like:
 
 <img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
 
