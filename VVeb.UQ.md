@@ -96,7 +96,7 @@ Finally, you can access the web-page by going to:
 ```
 Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
 
-<img src="https://github.com/ukaea/ALC_UQ/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
+<img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
 
 
 ## Running the App from command line
