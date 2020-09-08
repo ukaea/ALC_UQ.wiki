@@ -96,6 +96,9 @@ Finally, you can access the web-page by going to:
 ```
 Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
 
+<img src="https://github.com/spamela/ALC_IRIS/blob/master/plots_and_images/Cloud_Computing_Graph.png" width="1400">
+
+
 ## Running the App from command line
 If you do not want to use the web front-end to launch your runs, you can also use command line calls. This wiki describes the various functionalities of the REST-API:<br/>
 [[VVeb.UQ_REST_API]]
