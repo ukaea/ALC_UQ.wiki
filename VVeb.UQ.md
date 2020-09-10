@@ -162,8 +162,22 @@ where you will need to replace the corresponding entries for the parameters:<br/
 ### List previous runs
 This command will give you a list of all the previous runs you've launched. These are typically tagged with the date/time of the launch, as well as the user-code docker image name:
 ```
-curl -X GET $VVEBUQ_RESTAPI
+curl $VVEBUQ_RESTAPI -POST -d "action=list_runs"
 ```
+
+### Get Run status
+This command will give you the status of the latest run you submitted, including all its deployed tasks and containers
+```
+curl $VVEBUQ_RESTAPI -POST -d "action=get_run_status"
+```
+You can also view older runs by using the optional tag <code>run_name</code> (where you can get the run-name from the action <code>list_runs</code> above)
+```
+curl $VVEBUQ_RESTAPI -POST -d \
+"action=get_run_status &\
+ run_name=name_of_run"
+```
+
+
 
 ### List data contained inside a run
 This will show you how many containers have been launched inside a run, and what files+folders the run-dir of a container includes (assuming all containers include the same files+folders).
