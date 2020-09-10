@@ -1,4 +1,4 @@
-# Running a web front-end for Dakota
+# Installation of VVeb.UQ
 
 This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
 We embed Dakota as a container, which then deploys other containers for each job (instead of just parallelising with MPI).<br/>
@@ -90,8 +90,12 @@ The `user_interface` is a python module that simplifies all interactions with Da
 Please see here for more details:<br/>
 https://github.com/ukaea/ALC_UQ/tree/master/user_interface
 
-# Running the app
-## Using the web front-end
+
+<br/><br/><br/><br/><br/>
+
+
+
+# Using the App with the web front-end
 You can access the web-page by going to:
 ```
 <IP-address>:8080/
@@ -100,8 +104,11 @@ Of course, in that case it means you need to make sure the port-8080 is allowed 
 
 <img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
 
+<br/><br/><br/><br/><br/>
 
-## Running the App from command line
+
+
+# Using the App from command line restAPI
 If you do not want to use the web front-end to launch your runs, you can also use command the RESTfull-API.<br/>
 Note: in all the commands below, we use an environment variable for the restAPI address:
 ```
