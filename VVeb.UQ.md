@@ -130,6 +130,13 @@ Note: file formats allowed are ZIP (.zip) file. It can contain files and folders
 curl $VVEBUQ_RESTAPI -F 'dataFileToUpload[]=@/path/to/data_input.zip'
 ```
 
+### Request a Prominence Token (optional)
+Note: this is only necessary if you want to deploy your runs through Prominence.<br/>
+For more information about Prominence, please visit https://prominence-eosc.github.io/docs/
+```
+curl $VVEBUQ_RESTAPI -POST -d "action=request_prominence_token"
+```
+
 ### Launch the run
 To launch a run, use this command:
 ```
