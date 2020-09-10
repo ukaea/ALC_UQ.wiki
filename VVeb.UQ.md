@@ -102,24 +102,28 @@ Of course, in that case it means you need to make sure the port-8080 is allowed 
 
 
 ## Running the App from command line
-If you do not want to use the web front-end to launch your runs, you can also use command the RESTfull-API<br/>
+If you do not want to use the web front-end to launch your runs, you can also use command the RESTfull-API.<br/>
+Note: in all the commands below, we use an environment variable for the restAPI address:
+```
+export VVEBUQ_RESTAPI=http://<IP-address>/php/rest_api.php
+```
 
 ### Upload an input file
 Note: file formats allowed are CSV (.csv) and NETCDF (.nc)
 ```
-curl http://<IP-address>:8080/php/rest_api.php -F 'fileToUpload[]=@/path/to/input.csv'
+curl $VVEBUQ_RESTAPI -F 'fileToUpload[]=@/path/to/input.csv'
 ```
 
 ### Upload a zipped data input file (optional)
 Note: file formats allowed are ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
 ```
-curl http://<IP-address>:8080/php/rest_api.php -F 'dataFileToUpload[]=@/path/to/data_input.zip'
+curl $VVEBUQ_RESTAPI -F 'dataFileToUpload[]=@/path/to/data_input.zip'
 ```
 
 ### Launch the run
 To launch a run, use this command:
 ```
-curl http://<IP-address>:8080/php/rest_api.php -POST -d \
+curl $VVEBUQ_RESTAPI -POST -d \
 "action=launch_run &\
  docker_image_run=spamela2/vvuq_example:latest &\
  n_cpu=3 &\
@@ -139,36 +143,36 @@ where you will need to replace the corresponding entries for the parameters:<br/
 ### List previous runs
 This command will give you a list of all the previous runs you've launched. These are typically tagged with the date/time of the launch, as well as the user-code docker image name:
 ```
-curl -X GET http://<IP-address>:8080/php/list_runs.php
+curl -X GET $VVEBUQ_RESTAPI
 ```
 
 ### List data contained inside a run
 This will show you how many containers have been launched inside a run, and what files+folders the run-dir of a container includes (assuming all containers include the same files+folders).
 ```
-curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/list_run_files.php
+curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
 ```
 
 ### Download run data
 To download the entire data produced by a run, into a file named `run_data.zip`, use the command:
 ```
-curl -X POST -d 'run_name=run_name' --output run_data.zip http://<IP-address>:8080/php/download_run.php
+curl -X POST -d 'run_name=run_name' --output run_data.zip $VVEBUQ_RESTAPI
 ```
 
 ### Download selected files from run
 If you do not want to download the entire run, you can download only specific files and/or folders, using the command:
 ```
-curl -X POST -d 'run_name=run_name&files[]=filename1.txt&files[]=filename2&files[]=foldername' --output run_data.zip http://<IP-address>:8080/php/download_run_files.php
+curl -X POST -d 'run_name=run_name&files[]=filename1.txt&files[]=filename2&files[]=foldername' --output run_data.zip $VVEBUQ_RESTAPI
 ```
 
 ### Remove containers belonging to a run
 This will stop and delete all docker containers belonging to a specified run named `run_name`:
 ```
-curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run.php
+curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
 ```
 
 ### Remove data belonging to a run
 Similarly, to remove all the data corresponding to a run, simply:
 ```
-curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run_data.php
+curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
 ```
 
