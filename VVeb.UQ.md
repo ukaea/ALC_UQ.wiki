@@ -136,6 +136,8 @@ For more information about Prominence, please visit https://prominence-eosc.gith
 ```
 curl $VVEBUQ_RESTAPI -POST -d "action=request_prominence_token"
 ```
+Other note: The Prominence token request must be done this way, because the Token must be valid inside the App itself.<br/>
+ie. you cannot just request a Prominence Token directly following instructions on the Prominence website, because this will give you a Token that the App will not recognise.
 
 ### Launch the run
 To launch a run, use this command:
