@@ -125,14 +125,16 @@ curl http://<IP-address>:8080/php/rest_api.php -POST -d \
  n_cpu=3 &\
  input_file_name=input_mc.csv &\
  input_file_type=csv &\
- input_data_file_name=data_input.zip'
+ input_data_file_name=data_input.zip &\
+ use_prominence=false'
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
 `n_cpu`: number of cores available on your machine (to launch many containers at once)<br/>
 `input_file_name`: name of the input file containing the values and errors to be sampled<br/>
 `input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
-`input_data_file_name`: name of the zipped data input file containing additional inputs for your run (needs to be "none" if not used!).<br/>
+`input_data_file_name`: (optional) name of the zipped data input file containing additional inputs for your run (default="none").<br/>
+`use_prominence`: (optional) either `true` or `false` (default).<br/>
 
 ### List previous runs
 This command will give you a list of all the previous runs you've launched. These are typically tagged with the date/time of the launch, as well as the user-code docker image name:
