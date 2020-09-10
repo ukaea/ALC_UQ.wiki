@@ -90,8 +90,9 @@ The `user_interface` is a python module that simplifies all interactions with Da
 Please see here for more details:<br/>
 https://github.com/ukaea/ALC_UQ/tree/master/user_interface
 
-### Use the app
-Finally, you can access the web-page by going to:
+# Running the app
+## Using the web front-end
+You can access the web-page by going to:
 ```
 <IP-address>:8080/
 ```
