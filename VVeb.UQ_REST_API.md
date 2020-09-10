@@ -96,9 +96,11 @@ export VVEBUQ_PORT=8080
 Download the code <code>VVebUQ_restAPI.py</code> and use it directly as an executable:
 ```
 chmod +x ./VVebUQ_restAPI.py
-./VVebUQ_restAPI.py /path/to/your/api/instructions.json
+./VVebUQ_restAPI.py -f /path/to/your/api/instructions.json
+./VVebUQ_restAPI.py -s '{"action":"list-previous-runs"}'
 ```
-where <code>instructions.json</code> contains the restAPI instructions, as described below.
+where <code>instructions.json</code> contains the restAPI instructions, as described below.<br/>
+Instead of providing an <code>instructions.json</code> file, you can provide the JSON data directly as a string.
 
 
 
