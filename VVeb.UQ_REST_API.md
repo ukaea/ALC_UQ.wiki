@@ -81,3 +81,23 @@ Similarly, to remove all the data corresponding to a run, simply:
 ```
 curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run_data.php
 ```
+
+### New instructions (under development)
+First set the IP-address of the App as environment variable, eg.
+```
+export VVEBUQ_IP_ADDRESS=192.168.251.205
+```
+
+You can also set the PORT number, if not, 8080 will be used as default, eg.
+```
+export VVEBUQ_PORT=8080
+```
+
+Use the script <code>VVebUQ_restAPI.py</code> directly as
+```
+VVebUQ_restAPI.py /path/to/your/api/instructions.json
+```
+where <code>instructions.json</code> contains the restAPI instructions, as described below.
+
+
+
