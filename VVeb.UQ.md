@@ -120,7 +120,7 @@ curl http://<IP-address>:8080/php/rest_api.php -F 'dataFileToUpload[]=@/path/to/
 To launch a run, use this command:
 ```
 curl http://<IP-address>:8080/php/rest_api.php -POST -d \
-'action=launch_run
+'action=launch_run &\
  docker_image_run=spamela2/vvuq_example:latest &\
  n_cpu=3 &\
  input_file_name=input_mc.csv &\
