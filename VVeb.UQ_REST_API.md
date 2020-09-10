@@ -24,20 +24,26 @@ Now you should have everything required to use the REST-API.<br/>
 Here is the list of functions provided.<br/>
 
 ### Upload an input file
+Note: file formats allowed are CSV (.csv) and NETCDF (.nc)
 ```
-curl -F 'fileToUpload[]=@/root/ALC_UQ/VVeb.UQ/www/example_user_workflow/input_mc.csv' http://<IP-address>:8080/php/upload.php
+curl http://<IP-address>:8080/php/rest_api.php -F 'fileToUpload[]=@/path/to/input.csv'
 ```
 
 ### Upload a zipped data input file (optional)
-Note this needs to be a ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
+Note: file formats allowed are ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
 ```
-curl -F 'dataFileToUpload[]=@/path/to/your/data_input.zip' http://<IP-address>:8080/php/upload_data_file.php
+curl http://<IP-address>:8080/php/rest_api.php -F 'dataFileToUpload[]=@/path/to/data_input.zip'
 ```
 
 ### Launch the run
 To launch a run, use this command:
 ```
-curl -X POST -d 'docker_image_run=spamela2/vvuq_example:latest&n_cpu=3&input_file_name=input_mc.csv&input_file_type=csv&input_data_file_name=data_input.zip' http://<IP-address>:8080/php/create_runs.php
+curl http://<IP-address>:8080/php/rest_api.php -POST -d \
+'docker_image_run=spamela2/vvuq_example:latest &\
+ n_cpu=3 &\
+ input_file_name=input_mc.csv &\
+ input_file_type=csv &\
+ input_data_file_name=data_input.zip'
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
@@ -82,25 +88,21 @@ Similarly, to remove all the data corresponding to a run, simply:
 curl -X POST -d 'run_name=run_name' http://<IP-address>:8080/php/delete_run_data.php
 ```
 
+
+
+
+
+
+
+
+
+
+
 ## New instructions (under development)
-First set the IP-address of the App as environment variable, eg.
+All restAPI calls are made through the same wrapper, which we will use as environment variable below for simplicity
 ```
-export VVEBUQ_IP_ADDRESS=192.168.251.205
+export VVEBUQ_RESTAPI=http://<IP-address>:8080/php/rest_api.php
 ```
-
-You can also set the PORT number, if not, 8080 will be used as default, eg.
-```
-export VVEBUQ_PORT=8080
-```
-
-Download the code <code>VVebUQ_restAPI.py</code> and use it directly as an executable:
-```
-chmod +x ./VVebUQ_restAPI.py
-./VVebUQ_restAPI.py -f /path/to/your/api/instructions.json
-./VVebUQ_restAPI.py -s '{"action":"list-previous-runs"}'
-```
-where <code>instructions.json</code> contains the restAPI instructions, as described below.<br/>
-Instead of providing an <code>instructions.json</code> file, you can provide the JSON data directly as a string, as shown above, using <code>-s</code> instead of <code>-f</code>.
 
 ### Upload an input file
 Note: file formats allowed are CSV (.csv) and NETCDF (.nc)
