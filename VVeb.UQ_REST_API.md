@@ -93,9 +93,10 @@ You can also set the PORT number, if not, 8080 will be used as default, eg.
 export VVEBUQ_PORT=8080
 ```
 
-Use the script <code>VVebUQ_restAPI.py</code> directly as
+Download the code <code>VVebUQ_restAPI.py</code> and use it directly as an executable:
 ```
-VVebUQ_restAPI.py /path/to/your/api/instructions.json
+chmod +x ./VVebUQ_restAPI.py
+./VVebUQ_restAPI.py /path/to/your/api/instructions.json
 ```
 where <code>instructions.json</code> contains the restAPI instructions, as described below.
 
