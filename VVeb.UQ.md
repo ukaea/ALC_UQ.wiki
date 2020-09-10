@@ -1,4 +1,4 @@
-= Running a web front-end for Dakota =
+#(Running-a-web-front-end-for-Dakota)
 
 This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
 We embed Dakota as a container, which then deploys other containers for each job (instead of just parallelising with MPI).<br/>
