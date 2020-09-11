@@ -143,13 +143,13 @@ ie. you cannot just request a Prominence Token directly following instructions o
 To launch a run, use this command:
 ```
 curl $VVEBUQ_RESTAPI -POST -d \
-"action=launch_run &\
- docker_image_run=spamela2/vvuq_example:latest &\
- n_cpu=3 &\
- input_file_name=input_mc.csv &\
- input_file_type=csv &\
- input_data_file_name=data_input.zip &\
- use_prominence=false"
+"action=launch_run\
+&docker_image_run=spamela2/vvuq_example:latest\
+&n_cpu=3\
+&input_file_name=input_mc.csv\
+&input_file_type=csv\
+&input_data_file_name=data_input.zip\
+&use_prominence=false"
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
@@ -173,8 +173,8 @@ curl $VVEBUQ_RESTAPI -GET -d "action=get_run_status"
 You can also view older runs by using the optional tag <code>run_name</code> (where you can get the run-name from the action <code>list_runs</code> above)
 ```
 curl $VVEBUQ_RESTAPI -GET -d \
-"action=get_run_status &\
- run_name=name_of_run"
+"action=get_run_status\
+&run_name=name_of_run"
 ```
 
 ### List data contained inside a run
@@ -185,8 +185,8 @@ curl $VVEBUQ_RESTAPI -GET -d "action=list_run_files"
 Here too, you can view older runs by using the optional tag <code>run_name</code>
 ```
 curl $VVEBUQ_RESTAPI -GET -d \
-"action=list_run_files &\
- run_name=name_of_run"
+"action=list_run_files\
+&run_name=name_of_run"
 ```
 
 
