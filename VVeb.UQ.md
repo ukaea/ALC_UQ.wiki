@@ -14,6 +14,9 @@ https://github.com/ukaea/ALC_UQ/raw/master/VVeb.UQ/mini_presentation_slides.pdf
 
 There are several areas where developments are desirable:<br/>
 
+0. Make rest-API run-submission asynchronous.<br/>
+Include <code>n_cpu</code> choice in web-front.<br/>
+
 1. User-defined number of cores:<br/>
 At the moment, the app just uses the cores that are available on the VM the app runs on.<br/>
 The user should be able to specify the number of cores for each container (note: this may become automatic with Prominence).
