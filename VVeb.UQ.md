@@ -115,7 +115,7 @@ Of course, in that case it means you need to make sure the port-8080 is allowed 
 If you do not want to use the web front-end to launch your runs, you can also use command the RESTfull-API.<br/>
 Note: in all the commands below, we use an environment variable for the restAPI address:
 ```
-export VVEBUQ_RESTAPI=http://<IP-address>/php/rest_api.php
+export VVEBUQ_RESTAPI=http://<IP-address>:8080/php/rest_api.php
 ```
 
 ### Upload an input file
