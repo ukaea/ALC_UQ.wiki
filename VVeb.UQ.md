@@ -182,25 +182,14 @@ This will show you how many containers have been launched inside the latest run,
 ```
 curl $VVEBUQ_RESTAPI -GET -d "action=list_run_files"
 ```
-Here too, you can view older runs by using the optional tag <code>run_name</code>
-```
-curl $VVEBUQ_RESTAPI -GET -d \
-"action=list_run_files\
-&run_name=name_of_run"
-```
-
+Here as well, as above, you can view older runs by using the optional tag <code>run_name</code>
 
 ### Download run data
 To download the entire data produced by the latest run, into a file named `run_data.zip`, use the command:
 ```
 curl $VVEBUQ_RESTAPI -GET -d "action=download_run"
 ```
-Again, you can download older runs by using the optional tag <code>run_name</code>
-```
-curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
-"action=download_run\
-&run_name=name_of_run"
-```
+Again, as above, you can download older runs by using the optional tag <code>run_name</code>
 
 ### Download selected files from run
 If you do not want to download the entire run, you can download only specific files and/or folders, using the following command:
@@ -211,26 +200,20 @@ curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d \
 &files[]=filename2\
 &files[]=foldername"
 ```
-As always, you can download selected-file from older runs by using the optional tag <code>run_name</code>
-```
-curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d \
-"action=download_run_files\
-&run_name=run_name\
-&files[]=filename1.txt\
-&files[]=filename2\
-&files[]=foldername"
-```
+Again, as above, you can download selected-file from older runs by using the optional tag <code>run_name</code><br/>
 Important note: This function is not yet available for Prominence runs. The download of Prominence files is done with a tarball in the ECHO S3 server, and thus the entire run needs to be downloaded at once for Prominence.
 
 ### Remove containers belonging to a run
-This will stop and delete all docker containers belonging to a specified run named `run_name`:
+This will stop and delete all docker containers belonging to the latest run:
 ```
-curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
+curl $VVEBUQ_RESTAPI -GET -d 'action=delete_run'
 ```
+Again, as above, you can delete an older run by using the optional tag <code>run_name</code><br/>
+Note that when using prominence, deleting runs does not make much sense, since Prominence will anyway keep the containers there for some time before deleting them completely. However, if you delete the run data (function below), then as far as you will see, the run containers will "not exist".
 
 ### Remove data belonging to a run
 Similarly, to remove all the data corresponding to a run, simply:
 ```
-curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
+curl $VVEBUQ_RESTAPI -GET -d 'action=delete_run_data'
 ```
-
+Note that deleting data from a run automatically deletes the corresponding containers, which will not be retrievable.
