@@ -220,7 +220,7 @@ curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
 &files[]=filename2\
 &files[]=foldername"
 ```
-
+Important note: This function is not yet available for Prominence runs. The download of Prominence files is done with a tarball in the ECHO S3 server, and thus the entire run needs to be downloaded at once for Prominence.
 
 ### Remove containers belonging to a run
 This will stop and delete all docker containers belonging to a specified run named `run_name`:
