@@ -191,9 +191,15 @@ curl $VVEBUQ_RESTAPI -GET -d \
 
 
 ### Download run data
-To download the entire data produced by a run, into a file named `run_data.zip`, use the command:
+To download the entire data produced by the latest run, into a file named `run_data.zip`, use the command:
 ```
-curl -X POST -d 'run_name=run_name' --output run_data.zip $VVEBUQ_RESTAPI
+curl $VVEBUQ_RESTAPI -GET -d "action=download_run"
+```
+Again, you can download older runs by using the optional tag <code>run_name</code>
+```
+curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
+"action=download_run\
+&run_name=name_of_run"
 ```
 
 ### Download selected files from run
