@@ -14,10 +14,12 @@ https://github.com/ukaea/ALC_UQ/raw/master/VVeb.UQ/mini_presentation_slides.pdf
 
 There are several areas where developments are desirable:<br/>
 
-1. Alternative UQ software:<br/>
+1. Make the run-submission asynchronous when using the rest-API<br/>
+
+2. Alternative UQ software:<br/>
 At the moment, the app only uses Dakota, but the interface is made in a modular way, such that plugging in other tools would be relatively straight forward (eg. VECMA: https://www.vecma.eu/)
 
-2. Meta-data record:<br/>
+3. Meta-data record:<br/>
 At the moment, the data is saved on a directory where the app is run. Once the app is stopped, the data stays. However, the user may remove the data within the app. In all cases the meta data should be saved for each job, at least recording the name of the docker container, the Dakota input file, etc.
 
 
