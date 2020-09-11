@@ -177,13 +177,18 @@ curl $VVEBUQ_RESTAPI -GET -d \
  run_name=name_of_run"
 ```
 
-
-
 ### List data contained inside a run
-This will show you how many containers have been launched inside a run, and what files+folders the run-dir of a container includes (assuming all containers include the same files+folders).
+This will show you how many containers have been launched inside the latest run, and what files+folders the run-dir of a container includes (assuming all containers include the same files+folders).
 ```
-curl -X POST -d 'run_name=run_name' $VVEBUQ_RESTAPI
+curl $VVEBUQ_RESTAPI -GET -d "action=list_run_files"
 ```
+Here too, you can view older runs by using the optional tag <code>run_name</code>
+```
+curl $VVEBUQ_RESTAPI -GET -d \
+"action=list_run_files &\
+ run_name=name_of_run"
+```
+
 
 ### Download run data
 To download the entire data produced by a run, into a file named `run_data.zip`, use the command:
