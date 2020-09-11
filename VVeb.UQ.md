@@ -205,7 +205,7 @@ curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
 ### Download selected files from run
 If you do not want to download the entire run, you can download only specific files and/or folders, using the following command:
 ```
-curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
+curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d \
 "action=download_run_files\
 &files[]=filename1.txt\
 &files[]=filename2\
@@ -213,7 +213,7 @@ curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
 ```
 As always, you can download selected-file from older runs by using the optional tag <code>run_name</code>
 ```
-curl $VVEBUQ_RESTAPI -GET -d --output run_data.zip \
+curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d \
 "action=download_run_files\
 &run_name=run_name\
 &files[]=filename1.txt\
