@@ -14,20 +14,10 @@ https://github.com/ukaea/ALC_UQ/raw/master/VVeb.UQ/mini_presentation_slides.pdf
 
 There are several areas where developments are desirable:<br/>
 
-0. Make rest-API run-submission asynchronous.<br/>
-Include <code>n_cpu</code> choice in web-front.<br/>
-
-1. User-defined number of cores:<br/>
-At the moment, the app just uses the cores that are available on the VM the app runs on.<br/>
-The user should be able to specify the number of cores for each container (note: this may become automatic with Prominence).
-
-2. Access to remote clusters/clouds:<br/>
-The app can be deployed in two way. Either by launching the web-app locally, and then sending each job-container on remote hosts, ideally using Prominence (A.Lahiff). Or, the web-app can be deployed on a remote cluster, and then the job-containers are launched on that remote cluster only. Ideally, both options should be developed.
-
-3. Alternative UQ software:<br/>
+1. Alternative UQ software:<br/>
 At the moment, the app only uses Dakota, but the interface is made in a modular way, such that plugging in other tools would be relatively straight forward (eg. VECMA: https://www.vecma.eu/)
 
-4. Meta-data record:<br/>
+2. Meta-data record:<br/>
 At the moment, the data is saved on a directory where the app is run. Once the app is stopped, the data stays. However, the user may remove the data within the app. In all cases the meta data should be saved for each job, at least recording the name of the docker container, the Dakota input file, etc.
 
 
