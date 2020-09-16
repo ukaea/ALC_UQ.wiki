@@ -130,7 +130,9 @@ For more information about Prominence, please visit https://prominence-eosc.gith
 curl $VVEBUQ_RESTAPI -POST -d "action=request_prominence_token"
 ```
 Other note: The Prominence token request must be done this way, because the Token must be valid inside the App itself.<br/>
-ie. you cannot just request a Prominence Token directly following instructions on the Prominence website, because this will give you a Token that the App will not recognise.
+ie. you cannot just request a Prominence Token directly following instructions on the Prominence website, because this will give you a Token that the App will not recognise.<br/>
+If you decide to change VVUQ software between Dakota and EasyVVUQ while using the app, you will need to request a new Token with the new VVUQ software.<br/>
+Note, the Prominence Tokens expire after 1-hour.
 
 ### Launch the run
 To launch a run, use this command:
