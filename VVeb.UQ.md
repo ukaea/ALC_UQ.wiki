@@ -197,7 +197,7 @@ Here as well, as above, you can view older runs by using the optional tag <code>
 ### Download run data
 To download the entire data produced by the latest run, into a file named `run_data.zip`, use the command:
 ```
-curl $VVEBUQ_RESTAPI -GET -d "action=download_run"
+curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
 ```
 Again, as above, you can download older runs by using the optional tag <code>run_name</code>
 
