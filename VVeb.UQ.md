@@ -53,33 +53,44 @@ Please have a look at the Docker file in this directory.<br/>
 It needs to store the code in a certain directory which is required by the app.<br/>
 In addition, if you choose to use this example user-code, look at the file user_code.py, there is a parameter called `file_type`. This can be changed between `csv` and `netcdf`, but obviously this needs to be coherent with the input file-type you will feed to the app once running (ie. don't use `csv` in the user-code and then `netcdf` format for the input...)
 
-### Build and run Docker image for Dakota
-The Dakota image will be used to launch a container inside the app.<br/>
+### Build and run Docker image for Dakota and/or VECMA's EasyVVUQ
+The Dakota/EasyVVUQ image will be used to launch a container inside the app.<br/>
 Note that this docker-build needs to download the Dakota software zipfile, which may take a while.<br/>
 (At STFC, sometimes this download step just hangs, then just ctrl-C and retry command).
+For Dakota:
 ```
 cd dakota_container/
 docker build -t dakota_image .
-docker container run --privileged --name dakota_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/dakota_user_interface/ -id dakota_image
+docker container run --privileged --name dakota_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -id dakota_image
 cd -
 ```
-Note: the Dakota image needs to be called 'dakota_image'.
+For EasyVVUQ
+```
+cd easyvvuq_container/
+docker build -t easyvvuq_image .
+docker container run --privileged --name easyvvuq_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -id easyvvuq_image
+cd -
+```
+Note-1: the images need to be called 'dakota_image' and/or 'easyvvuq_image'.<br/>
+Note-2: When running with the web-front, the images need to be buit, but the containers do not need to be launched (there is a button for this inside the web-front).<br/>
+Note-3: only one VVUQ software is really necessary, for example, if you know you will only use EasyVVUQ, you don't need to build/launch the Dakota container.<br/>
+Note-4: the EasyVVUQ interface is installed but limited types of vvuq sampling are available at the moment (only MC sampling), further development will be integrated in the near future.<br/>
 
 ### Build and run the app
 Before building the app, we need to store the run-directory inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
 docker build -t vvebuq .
-docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/dakota_user_interface/ -p 8080:80 -d vvebuq
+docker container run --privileged --name vvebuq_app -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
 ```
 
-Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This means you need to make sure the paths in the last command are correct:
+Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This means you need to make sure the paths in the last command are correct, eg. in this case:
 ```
 /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
 /root/ALC_UQ/user_interface/
 ```
 This enables the access of these local directories where things get shared with various containers later on.<br/>
-The `user_interface` is a python module that simplifies all interactions with Dakota, such that the user only needs to provide largely simplified inputs to the app, which takes care of feeding Dakota all the information it needs.<br/>
+The `user_interface` is a python module that simplifies all interactions with Dakota/EasyVVUQ, such that the user only needs to provide largely simplified inputs to the app, which takes care of feeding Dakota/EasyVVUQ all the information it needs.<br/>
 Please see here for more details:<br/>
 https://github.com/ukaea/ALC_UQ/tree/master/user_interface
 
@@ -124,14 +135,16 @@ curl $VVEBUQ_RESTAPI -F 'dataFileToUpload[]=@/path/to/data_input.zip'
 ```
 
 ### Request a Prominence Token (optional)
-Note: this is only necessary if you want to deploy your runs through Prominence.<br/>
+This is only necessary if you want to deploy your runs through Prominence.<br/>
 For more information about Prominence, please visit https://prominence-eosc.github.io/docs/
 ```
-curl $VVEBUQ_RESTAPI -POST -d "action=request_prominence_token"
+curl $VVEBUQ_RESTAPI -POST -d \
+"action=request_prominence_token\
+&selected_vvuq=dakota"
 ```
-Other note: The Prominence token request must be done this way, because the Token must be valid inside the App itself.<br/>
+Note: The Prominence token request must be done this way, because the Token must be valid inside the App itself.<br/>
 ie. you cannot just request a Prominence Token directly following instructions on the Prominence website, because this will give you a Token that the App will not recognise.<br/>
-If you decide to change VVUQ software between Dakota and EasyVVUQ while using the app, you will need to request a new Token with the new VVUQ software.<br/>
+If you decide to change VVUQ software between Dakota and EasyVVUQ while using the app, you will need to request a new Token with the new VVUQ software (eg. "dakota" or "easyvvuq").<br/>
 Note, the Prominence Tokens expire after 1-hour.
 
 ### Launch the run
@@ -140,6 +153,7 @@ To launch a run, use this command:
 curl $VVEBUQ_RESTAPI -POST -d \
 "action=launch_run\
 &docker_image_run=username/vvuq_example:latest\
+&selected_vvuq=dakota\
 &n_cpu=3\
 &input_file_name=input_mc.csv\
 &input_file_type=csv\
@@ -148,6 +162,7 @@ curl $VVEBUQ_RESTAPI -POST -d \
 ```
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
+`selected_vvuq`: name of the VVUQ app you want to use (either "dakota" or "easyvvuq")<br/>
 `n_cpu`: number of cores available on your machine (to launch many containers at once)<br/>
 `input_file_name`: name of the input file containing the values and errors to be sampled<br/>
 `input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
