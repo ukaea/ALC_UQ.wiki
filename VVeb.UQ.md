@@ -75,6 +75,9 @@ Note-1: the images need to be called 'dakota_image' and/or 'easyvvuq_image'.<br/
 Note-2: When running with the web-front, the images need to be buit, but the containers do not need to be launched (there is a button for this inside the web-front).<br/>
 Note-3: only one VVUQ software is really necessary, for example, if you know you will only use EasyVVUQ, you don't need to build/launch the Dakota container.<br/>
 Note-4: the EasyVVUQ interface is installed but limited types of vvuq sampling are available at the moment (only MC sampling), further development will be integrated in the near future.<br/>
+More info can be found about Dakota and EasyVVUQ here:<br/>
+https://dakota.sandia.gov/quickstart.html<br/>
+https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
 ### Build and run the app
 Before building the app, we need to store the run-directory inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
