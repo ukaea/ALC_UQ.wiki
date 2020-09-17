@@ -89,7 +89,7 @@ Second, build and launch the login page.<br/>
 Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t vvebuq_login .
+docker build -t vvebuq_login -f Dockerfile_login .
 docker container run --privileged --name vvebuq_login -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d vvebuq_login
 ```
 Note: the image name can be called anything, but the container name MUST BE CALLED "vvebuq_login", as this will be used internally.<br/>
