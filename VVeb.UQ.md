@@ -121,18 +121,34 @@ Remember to change the PORT number to whichever you used when launching the App.
 
 
 # Using the App from command line restAPI
-If you do not want to use the web front-end to launch your runs, you can also use command the RESTfull-API.<br/>
-Note: in all the commands below, we use an environment variable for the restAPI address:
+If you do not want to use the web front-end to launch your runs, you can also use the RESTfull-API commands.<br/>
+First, you will need to request a new session:
 ```
-export VVEBUQ_RESTAPI=http://<IP-address>:8080/php/rest_api.php
+curl http://<IP-address>:8080/php/login_session.php -GET -d "username=your_user_name"
 ```
+This command will return the link you must use for your session, which will be the same IP-address, but with a new PORT number.<br/>
+This is the link you will need to use for all the other restAPI calls.
+Note: in all the commands below, for convenience, we use an environment variable to record the restAPI address, eg.:
+```
+export VVEBUQ_RESTAPI=http://<IP-address>:UPORT/php/rest_api.php
+```
+Where UPORT is the unique PORT number you'll have retrieved from the login command.
+
+### Launch the VVUQ container
+Before using the app, you will need to launch the VVUQ container you wish to use:
+```
+curl $VVEBUQ_RESTAPI -GET -d \
+"action=launch_vvuq\
+&selected_vvuq=dakota"
+```
+where the <code>selected_vvuq</code> can be either "dakota" or "easyvvuq".<br/>
+Note: you can launch both Dakota and EasyVVUQ if you wish and then switch from one to the other in the run-options specified further down.
 
 ### Upload an input file
 Note: file formats allowed are CSV (.csv) and NETCDF (.nc)
 ```
 curl $VVEBUQ_RESTAPI -F 'fileToUpload[]=@/path/to/input.csv'
 ```
-
 ### Upload a zipped data input file (optional)
 Note: file formats allowed are ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
 ```
