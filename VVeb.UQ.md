@@ -151,7 +151,7 @@ Note: file formats allowed are CSV (.csv) and NETCDF (.nc)
 ```
 curl $VVEBUQ_RESTAPI -F 'fileToUpload[]=@/path/to/input.csv'
 ```
-Examples of simple .csv input files can be found here:
+Examples of simple .csv input files can be found here:<br/>
 https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/example_user_workflow/input_mc.csv
 https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/example_user_workflow/input_scan.csv
 
