@@ -97,7 +97,7 @@ Note: you need to make sure the mount-path in the last command corresponds to yo
 
 <br/><br/>
 Note: Here we used PORT number 8080, but that can be anything.<br/>
-On the other hand, when new sessions are started internally, each user will be allocated a unique PORT number between 50000 and 59999, so you will need to make sure that these PORTs are allowed on whichever VM or server you are running the App.
+On the other hand, when new sessions are started internally, each user will be allocated a unique PORT number between 50000 and 59999, so you will need to make sure that these PORTs are allowed on whichever VM or server you are running the App. On the STFC OpenStack, this can be done in the security rules.
 
 
 <br/><br/><br/><br/><br/>
@@ -109,7 +109,7 @@ You can access the web-page by going to:
 ```
 <IP-address>:8080/
 ```
-Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules. Here is a screenshot of what the web-front should look like:
+Remember to change the PORT number to whichever you used when launching the App. Once on the login page, you can request a new session with your username, and you will be given a link to your session. If you close the app and come back later, you can recover your session if using the same username. Here is a screenshot of what the web-front should look like:
 
 <img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
 
