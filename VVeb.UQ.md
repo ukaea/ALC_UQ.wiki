@@ -121,7 +121,9 @@ Remember to change the PORT number to whichever you used when launching the App.
 
 
 # Using the App from command line restAPI
-If you do not want to use the web front-end to launch your runs, you can also use the RESTfull-API commands.<br/>
+If you do not want to use the web front-end to launch your runs, you can also use the RESTfull-API commands.
+
+### Start a new session
 First, you will need to request a new session:
 ```
 curl http://<IP-address>:8080/php/login_session.php -GET -d "username=your_user_name"
