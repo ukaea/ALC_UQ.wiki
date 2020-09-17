@@ -156,7 +156,7 @@ https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/example_user_workflow/in
 https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/example_user_workflow/input_scan.csv
 
 ### Upload a zipped data input file (optional)
-Note: file formats allowed are ZIP (.zip) file. It can contain files and folders. It will bee unzipped at the top directory for each run.
+Note: file formats allowed are ZIP (.zip) file. It can contain files and folders. It will be unzipped at the top directory for each run.
 ```
 curl $VVEBUQ_RESTAPI -F 'dataFileToUpload[]=@/path/to/data_input.zip'
 ```
