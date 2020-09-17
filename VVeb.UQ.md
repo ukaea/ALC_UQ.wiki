@@ -137,7 +137,7 @@ Where UPORT is the unique PORT number you'll have retrieved from the login comma
 ### Launch the VVUQ container
 Before using the app, you will need to launch the VVUQ container you wish to use:
 ```
-curl $VVEBUQ_RESTAPI -GET -d \
+curl $VVEBUQ_RESTAPI -POST -d \
 "action=launch_vvuq\
 &selected_vvuq=dakota"
 ```
