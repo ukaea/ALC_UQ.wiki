@@ -15,7 +15,7 @@ https://github.com/ukaea/ALC_UQ/raw/master/VVeb.UQ/mini_presentation_slides.pdf
 There are several areas where developments are desirable:<br/>
 
 1. Alternative UQ software:<br/>
-At the moment, the app only uses Dakota, but the interface is made in a modular way, such that plugging in other tools would be relatively straight forward (eg. VECMA: https://www.vecma.eu/)
+At the moment, the app only uses Dakota and VECMA's EasyVVUQ, but the user-interface for EasyVVUQ still needs to be fully developped like it is for Dakota.
 
 2. Meta-data record:<br/>
 At the moment, the data is saved on a directory where the app is run. Once the app is stopped, the data stays. However, the user may remove the data within the app. In all cases the meta data should be saved for each job, at least recording the name of the docker container, the Dakota input file, etc.
@@ -53,49 +53,51 @@ Please have a look at the Docker file in this directory.<br/>
 It needs to store the code in a certain directory which is required by the app.<br/>
 In addition, if you choose to use this example user-code, look at the file user_code.py, there is a parameter called `file_type`. This can be changed between `csv` and `netcdf`, but obviously this needs to be coherent with the input file-type you will feed to the app once running (ie. don't use `csv` in the user-code and then `netcdf` format for the input...)
 
-### Build and run Docker image for Dakota and/or VECMA's EasyVVUQ
+### Build Docker images for Dakota and/or VECMA's EasyVVUQ
 The Dakota/EasyVVUQ image will be used to launch a container inside the app.<br/>
-Note that this docker-build needs to download the Dakota software zipfile, which may take a while.<br/>
-(At STFC, sometimes this download step just hangs, then just ctrl-C and retry command).
 For Dakota:
 ```
 cd dakota_container/
 docker build -t dakota_image .
-docker container run --privileged --name dakota_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -id dakota_image
 cd -
 ```
+Note that the Dakota docker-build needs to download the Dakota software zipfile, which may take a while.<br/>
+(At STFC, sometimes this download step just hangs, then just ctrl-C and retry build command).<br/>
 For EasyVVUQ
 ```
 cd easyvvuq_container/
 docker build -t easyvvuq_image .
-docker container run --privileged --name easyvvuq_container -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -id easyvvuq_image
 cd -
 ```
-Note-1: the images need to be called 'dakota_image' and/or 'easyvvuq_image'.<br/>
-Note-2: When running with the web-front, the images need to be buit, but the containers do not need to be launched (there is a button for this inside the web-front).<br/>
-Note-3: only one VVUQ software is really necessary, for example, if you know you will only use EasyVVUQ, you don't need to build/launch the Dakota container.<br/>
-Note-4: the EasyVVUQ interface is installed but limited types of vvuq sampling are available at the moment (only MC sampling), further development will be integrated in the near future.<br/>
+Note-1: the images HAVE TO be called 'dakota_image' and/or 'easyvvuq_image'.<br/>
+Note-2: only one VVUQ software is really necessary, for example, if you know you will only use EasyVVUQ, you don't need to build the Dakota container.<br/>
+Note-3: the EasyVVUQ interface is installed but limited types of vvuq sampling are available at the moment (only MC sampling), further development will be integrated in the near future.<br/>
 More info can be found about Dakota and EasyVVUQ here:<br/>
 https://dakota.sandia.gov/quickstart.html<br/>
 https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
 ### Build and run the app
-Before building the app, we need to store the run-directory inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
+There are two parts of the app: the login server, and the main app.<br/>
+Thus, two Docker images need to be built, but only the login-page container will be launched.<br/>
+Once the login page is running, a user will be able to request a new session, which will automatically launch a unique container with the main app, with a unique Port number and work-directory.<br/>
+First, build the main App.<br/>
+```
+docker build -t vvebuq .
+```
+Note: the image name MUST BE CALLED "vvebuq", as this is the image name used within the app to launch new sessions.<br/>
+Second, build and launch the login page.<br/>
+Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t vvebuq .
-docker container run --privileged --name vvebuq_app -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
+docker build -t vvebuq_login .
+docker container run --privileged --name vvebuq_login -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d vvebuq_login
 ```
+Note: the image name can be called anything, but the container name MUST BE CALLED "vvebuq_login", as this will be used internally.<br/>
+Note: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
 
-Note: you can change the image name 'vvebuq' of the main app to whatever you wish, but the config.in file needs to include the working directory of the app "whatever_path/ALC_UQ/VVeb.UQ/VVebUQ_runs/", hence the prerequisite command. This means you need to make sure the paths in the last command are correct, eg. in this case:
-```
-/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
-/root/ALC_UQ/user_interface/
-```
-This enables the access of these local directories where things get shared with various containers later on.<br/>
-The `user_interface` is a python module that simplifies all interactions with Dakota/EasyVVUQ, such that the user only needs to provide largely simplified inputs to the app, which takes care of feeding Dakota/EasyVVUQ all the information it needs.<br/>
-Please see here for more details:<br/>
-https://github.com/ukaea/ALC_UQ/tree/master/user_interface
+<br/><br/>
+Note: Here we used PORT number 8080, but that can be anything.<br/>
+On the other hand, when new sessions are started internally, each user will be allocated a unique PORT number between 50000 and 59999, so you will need to make sure that these PORTs are allowed on whichever VM or server you are running the App.
 
 
 <br/><br/><br/><br/><br/>
