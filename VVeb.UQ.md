@@ -69,7 +69,7 @@ cd easyvvuq_container/
 docker build -t easyvvuq_image .
 cd -
 ```
-Note-1: the images HAVE TO be called 'dakota_image' and/or 'easyvvuq_image'.<br/>
+Note-1: the images HAVE TO be called 'dakota_image' and 'easyvvuq_image'.<br/>
 Note-2: only one VVUQ software is really necessary, for example, if you know you will only use EasyVVUQ, you don't need to build the Dakota container.<br/>
 Note-3: the EasyVVUQ interface is installed but limited types of vvuq sampling are available at the moment (only MC sampling), further development will be integrated in the near future.<br/>
 More info can be found about Dakota and EasyVVUQ here:<br/>
