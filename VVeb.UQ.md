@@ -85,6 +85,7 @@ First, build the main App.<br/>
 docker build -t vvebuq .
 ```
 Note: the image name MUST BE CALLED "vvebuq", as this is the image name used within the app to launch new sessions.<br/>
+Temp note for Stan: remember -v /root/ALC_UQ/VVeb.UQ/user_interface/:/vvuq_user_interface/<br/>
 Second, build and launch the login page.<br/>
 Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
