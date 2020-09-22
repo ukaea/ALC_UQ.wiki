@@ -118,7 +118,7 @@ First, you will need to request a new session:
 ```
 curl http://<IP-address>:8080/php/login_session.php -GET -d "username=your_user_name"
 ```
-This command will return the link you must use for your session, which will be the same <code><IP-address>:PORT</code> but with an additional hash id unique to your user.<br/>
+This command will return the link you must use for your session, which will be the same <code>IP-address:PORT</code> but with an additional hash id unique to your user.<br/>
 This is the link you will need to use for all the other restAPI calls.<br/>
 For convenience, in all the rest-API commands below, we use an environment variable to record the restAPI address, eg.:
 ```
