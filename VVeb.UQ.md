@@ -118,13 +118,25 @@ First, you will need to request a new session:
 ```
 curl http://<IP-address>:8080/php/login_session.php -GET -d "username=your_user_name"
 ```
-This command will return the link you must use for your session, which will be the same IP-address, but with a new PORT number.<br/>
-This is the link you will need to use for all the other restAPI calls.
-Note: in all the commands below, for convenience, we use an environment variable to record the restAPI address, eg.:
+This command will return the link you must use for your session, which will be the same <code><IP-address>:PORT</code> but with an additional hash id unique to your user.<br/>
+This is the link you will need to use for all the other restAPI calls.<br/>
+For convenience, in all the rest-API commands below, we use an environment variable to record the restAPI address, eg.:
 ```
-export VVEBUQ_RESTAPI=http://<IP-address>:UPORT/php/rest_api.php
+export VVEBUQ_RESTAPI=http://<IP-address>:8080/<hash-id>/rest_api.php
 ```
-Where UPORT is the unique PORT number you'll have retrieved from the login command.
+Here is an example of both commands above:
+```
+[ john@pc01 ~ ]$ curl http://192.168.251.200:8080/php/login_session.php -GET -d "username=new_vvuq_user"
+You now have a new session running, please follow this link:
+http://192.168.251.200:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/
+[ john@pc01 ~ ]$ export VVEBUQ_RESTAPI=http://192.168.251.200:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/rest_api.php
+[ john@pc01 ~ ]$ curl $VVEBUQ_RESTAPI -GET -d "action=check_app"
+Hello new_vvuq_user.
+Welcome to VVebUQ.
+Please visit https://github.com/ukaea/ALC_UQ/wiki/VVeb.UQ
+for detailed instructions.
+[ john@pc01 ~ ]$
+```
 
 ### Launch the VVUQ container
 Before using the app, you will need to launch the VVUQ container you wish to use:
