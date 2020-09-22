@@ -86,7 +86,7 @@ Be sure to include the final / in the first command or this will cause errors du
 You can produce the <code>config.in</code> file with the following commands (here with local-runs forbidded):
 ```
 echo "APP_DIRECTORY = `pwd`/VVebUQ_runs/" > config.in
-echo "LOCAL_RUNS_ALLOWED = FALSE" >> config.in
+echo "LOCAL_RUNS_ALLOWED = TRUE" >> config.in
 ```
 Once your <code>config.in</code> file is ready, you can build and run the app container:
 ```
