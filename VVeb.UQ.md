@@ -77,13 +77,13 @@ https://dakota.sandia.gov/quickstart.html<br/>
 https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
 ### Build and run the app itself
-Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. We also use the config file to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). For example, here is what a <code>config.in</code> file might look like (here with local-runs allowed):
+Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. We also use the config file to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). For example, here is what a <code>config.in</code> file might look like (here with local-runs forbidden):
 ```
 APP_DIRECTORY = /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
 LOCAL_RUNS_ALLOWED = FALSE
 ```
 Be sure to include the final / in the first command or this will cause errors during execution.<br/>
-You can produce the <code>config.in</code> file with the following commands (here with local-runs forbidden):
+You can produce the <code>config.in</code> file with the following commands (here with local-runs allowed):
 ```
 echo "APP_DIRECTORY = `pwd`/VVebUQ_runs/" > config.in
 echo "LOCAL_RUNS_ALLOWED = TRUE" >> config.in
