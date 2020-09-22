@@ -124,12 +124,12 @@ For convenience, in all the rest-API commands below, we use an environment varia
 ```
 export VVEBUQ_RESTAPI=http://<IP-address>:8080/<hash-id>/rest_api.php
 ```
-Here is an example of both commands above:
+Here is an example of a basic set-up with IP-address 123.456.789.100
 ```
-[ john@pc01 ~ ]$ curl http://192.168.251.200:8080/php/login_session.php -GET -d "username=new_vvuq_user"
+[ john@pc01 ~ ]$ curl http://123.456.789.100:8080/php/login_session.php -GET -d "username=new_vvuq_user"
 You now have a new session running, please follow this link:
-http://192.168.251.200:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/
-[ john@pc01 ~ ]$ export VVEBUQ_RESTAPI=http://192.168.251.200:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/rest_api.php
+http://123.456.789.100:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/
+[ john@pc01 ~ ]$ export VVEBUQ_RESTAPI=http://123.456.789.100:8080/1bb56c75f3a4f5dd4c811b8e286a7a3a/rest_api.php
 [ john@pc01 ~ ]$ curl $VVEBUQ_RESTAPI -GET -d "action=check_app"
 Hello new_vvuq_user.
 Welcome to VVebUQ.
