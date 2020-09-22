@@ -53,7 +53,7 @@ Please have a look at the Docker file in this directory.<br/>
 It needs to store the code in a certain directory which is required by the app.<br/>
 In addition, if you choose to use this example user-code, look at the file user_code.py, there is a parameter called `file_type`. This can be changed between `csv` and `netcdf`, but obviously this needs to be coherent with the input file-type you will feed to the app once running (ie. don't use `csv` in the user-code and then `netcdf` format for the input...)
 
-### Build Docker images for Dakota and/or VECMA's EasyVVUQ
+### Pre-requisites: build Docker images for Dakota and/or VECMA's EasyVVUQ
 The Dakota/EasyVVUQ image will be used to launch a container inside the app.<br/>
 For Dakota:
 ```
@@ -76,29 +76,18 @@ More info can be found about Dakota and EasyVVUQ here:<br/>
 https://dakota.sandia.gov/quickstart.html<br/>
 https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
-### Build and run the app
-There are two parts of the app: the login server, and the main app.<br/>
-Thus, two Docker images need to be built, but only the login-page container will be launched.<br/>
-Once the login page is running, a user will be able to request a new session, which will automatically launch a unique container with the main app, with a unique Port number and work-directory.<br/>
-First, build the main App.<br/>
-```
-docker build -t vvebuq .
-```
-Note: the image name MUST BE CALLED "vvebuq", as this is the image name used within the app to launch new sessions.<br/>
-Temp note for Stan: remember -v /root/ALC_UQ/VVeb.UQ/user_interface/:/vvuq_user_interface/<br/>
-Second, build and launch the login page.<br/>
+### Build and run the app itself
 Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. Be sure to include the final / in the first command or this will cause errors during execution:
 ```
 echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t vvebuq_login -f Dockerfile_login .
-docker container run --privileged --name vvebuq_login -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d vvebuq_login
+docker build -t vvebuq .
+docker container run --privileged --name vvebuq -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/VVeb.UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
 ```
-Note: the image name can be called anything, but the container name MUST BE CALLED "vvebuq_login", as this will be used internally.<br/>
-Note: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
+Note-1: the image and container names can be anything you like.<br/>
+Note-2: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
+Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/or EasyVVUQ software, and the mount path must also be correct.
+Note=4: Here we used PORT number 8080, but that can be anything of course.<br/>
 
-<br/><br/>
-Note: Here we used PORT number 8080, but that can be anything.<br/>
-On the other hand, when new sessions are started internally, each user will be allocated a unique PORT number between 50000 and 59999, so you will need to make sure that these PORTs are allowed on whichever VM or server you are running the App. On the STFC OpenStack, this can be done in the security rules.
 
 
 <br/><br/><br/><br/><br/>
@@ -110,7 +99,7 @@ You can access the web-page by going to:
 ```
 <IP-address>:8080/
 ```
-Remember to change the PORT number to whichever you used when launching the App. Once on the login page, you can request a new session with your username, and you will be given a link to your session. If you close the app and come back later, you can recover your session if using the same username. Here is a screenshot of what the web-front should look like:
+Once on the login page, you can request a new session with your username, and you will be given a link to your session. If you close the app and come back later, you can recover your session if using the same username. Here is a screenshot of what the web-front should look like:
 
 <img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
 
