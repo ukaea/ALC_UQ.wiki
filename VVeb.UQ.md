@@ -85,7 +85,7 @@ docker container run --privileged --name vvebuq -v /var/run/docker.sock:/var/run
 ```
 Note-1: the image and container names can be anything you like.<br/>
 Note-2: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
-Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/or EasyVVUQ software, and the mount path must also be correct.
+Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/or EasyVVUQ software, and the mount path must also be correct.<br/>
 Note=4: Here we used PORT number 8080, but that can be anything of course.<br/>
 
 
