@@ -77,26 +77,17 @@ https://dakota.sandia.gov/quickstart.html<br/>
 https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
 ### Build and run the app itself
-Because the App will launch several Docker containers with mounted directories, we need to store the full working-directory path inside the config-file. We also use the config file to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). For example, here is what a <code>config.in</code> file might look like (here with local-runs forbidden):
+A config file is used to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). In most cases, we do not want to launch hundreds of user-containers on the server computer.
+In this example, we build and run the app container without allowing users to run locally (they will have to use Prominence):
 ```
-APP_DIRECTORY = /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/
-LOCAL_RUNS_ALLOWED = FALSE
-```
-Be sure to include the final / in the first command or this will cause errors during execution.<br/>
-You can produce the <code>config.in</code> file with the following commands (here with local-runs allowed):
-```
-echo "APP_DIRECTORY = `pwd`/VVebUQ_runs/" > config.in
-echo "LOCAL_RUNS_ALLOWED = TRUE" >> config.in
-```
-Once your <code>config.in</code> file is ready, you can build and run the app container:
-```
+echo "LOCAL_RUNS_ALLOWED = FALSE" > config.in
 docker build -t vvebuq .
-docker container run --privileged --name vvebuq -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
+docker container run --privileged --name vvebuq_app -v /var/run/docker.sock:/var/run/docker.sock -v /working/directory/of/your/choice/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
 ```
-Note-1: the image and container names can be anything you like.<br/>
-Note-2: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
-Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/or EasyVVUQ software, and the mount path must also be correct.<br/>
-Note=4: Here we used PORT number 8080, but that can be anything of course.<br/>
+Note-1: the image name can be anything, but the container name MUST BE <code>vvebuq_app</code> because this is used internally.<br/>
+Note-2: you need to make sure the mount-path in the last command corresponds to an existing work-dir. This can be anything, particularly mounted scratch file-servers if you do not want to dump data on the server machine where your app is running.<br/>
+Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/or EasyVVUQ software, and the mount path must also be correct (normally on directory up from this app).<br/>
+Note=4: Here we used PORT number 8080, but that can be anything of course, including 80.<br/>
 
 
 
