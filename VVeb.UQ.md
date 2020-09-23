@@ -91,7 +91,7 @@ echo "LOCAL_RUNS_ALLOWED = TRUE" >> config.in
 Once your <code>config.in</code> file is ready, you can build and run the app container:
 ```
 docker build -t vvebuq .
-docker container run --privileged --name vvebuq -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/VVeb.UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
+docker container run --privileged --name vvebuq -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_UQ/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq
 ```
 Note-1: the image and container names can be anything you like.<br/>
 Note-2: you need to make sure the mount-path in the last command corresponds to your work-dir and to what you printed into <code>config.in</code>, eg. in this case <code>/root/ALC_UQ/VVeb.UQ/VVebUQ_runs/</code><br/>
