@@ -77,8 +77,8 @@ https://dakota.sandia.gov/quickstart.html<br/>
 https://easyvvuq.readthedocs.io/en/latest/basic_tutorial.html
 
 ### Build and run the app itself
-A config file is used to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). In most cases, we do not want to launch hundreds of user-containers on the server computer.
-In this example, we build and run the app container without allowing users to run locally (they will have to use Prominence):
+A config file is used to specify whether we allow runs to be launched on the same machine as the app itself (otherwise, Prominence will need to be used). In most cases, we do not want to launch production user-containers on the app's server machine.<br/>
+In this example, we build and run the app container with local-runs forbidden (otherwise use <code>TRUE</code>):
 ```
 echo "LOCAL_RUNS_ALLOWED = FALSE" > config.in
 docker build -t vvebuq .
