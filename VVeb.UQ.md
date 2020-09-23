@@ -86,7 +86,7 @@ export MOUNT_DIRS=" "
 export MOUNT_DIRS=$MOUNT_DIRS"-v /var/run/docker.sock:/var/run/docker.sock "
 export MOUNT_DIRS=$MOUNT_DIRS"-v /working/directory/of/your/choice/:/VVebUQ_runs/ "
 export MOUNT_DIRS=$MOUNT_DIRS"-v /download/directory/of/your/choice/:/var/www/html/VVebUQ_downloads/ "
-export MOUNT_DIRS=$MOUNT_DIRS"-v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ "
+export MOUNT_DIRS=$MOUNT_DIRS"-v /path/to/ALC_UQ/user_interface/:/VVebUQ_user_interface/ "
 docker container run --privileged --name vvebuq_app $MOUNT_DIRS -p 8080:80 -d vvebuq_image
 ```
 Note-1: the image name can be anything, but THE CONTAINER NAME MUST BE <code>vvebuq_app</code> because this is used internally.<br/>
@@ -95,7 +95,7 @@ Note-3: the vvuq_user_interface takes care of interactions with the Dakota and/o
 Note-4: here we used PORT number 8080, but that can be anything of course, including 80.<br/>
 Note-5: the environment variable <code>$MOUNT_DIRS</code> is never used in the app, this was just written like this for the clarity of this Wiki. For those who prefer one-liners, here is the full last command:
 ```
-docker container run --privileged --name vvebuq_app -v /var/run/docker.sock:/var/run/docker.sock -v /working/directory/of/your/choice/:/VVebUQ_runs/ -v /download/directory/of/your/choice/:/var/www/html/VVebUQ_downloads/ -v /root/ALC_UQ/user_interface/:/vvuq_user_interface/ -p 8080:80 -d vvebuq_image
+docker container run --privileged --name vvebuq_app -v /var/run/docker.sock:/var/run/docker.sock -v /working/directory/of/your/choice/:/VVebUQ_runs/ -v /download/directory/of/your/choice/:/var/www/html/VVebUQ_downloads/ -v /path/to/ALC_UQ/user_interface/:/VVebUQ_user_interface/ -p 8080:80 -d vvebuq_image
 ```
 
 
