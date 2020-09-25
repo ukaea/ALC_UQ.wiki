@@ -305,9 +305,9 @@ cd www/example_user_workflow/OpenMC/
 docker build -t username/openmc_workshop:latest .
 cd -
 ```
-Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/OpenMC/input_mc.csv</code<br/>
+Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/OpenMC/input_mc.csv</code><br/>
 This will run the Task-4 of the OpenMC-workshop, while varying:<br/>
 - the number of mesh points in the simulations
 - the energy of the neutrons from the main neutron source
-- the number of particles in the simulation
-Upon retrieving the data, you can compare the output and the <code>tally_on_mesh.vtk</code> files.
+- the number of particles in the simulation<br/>
+Upon retrieving the data, you can compare the output and the <code>tally_on_mesh.vtk</code> files.<br/>
