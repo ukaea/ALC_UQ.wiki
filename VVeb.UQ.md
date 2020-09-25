@@ -340,6 +340,7 @@ After retrieving the data, you can compare the output files and the last file si
 
 <br/>
 For convenience, we provide here a full sequence of the commands to follow for this use-case:
+
 ```
 [ stan@my-pc:~/Work ]$ mkdir VVebUQ_use_cases
 [ stan@my-pc:~/Work ]$ cd VVebUQ_use_cases/
