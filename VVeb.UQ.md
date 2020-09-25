@@ -119,6 +119,7 @@ Once on the login page, you can request a new session with your username, and yo
 
 
 
+
 # Using the App from command line restAPI
 If you do not want to use the web front-end to launch your runs, you can also use the RESTfull-API commands.
 
@@ -265,3 +266,48 @@ Similarly, to remove all the data corresponding to a run, simply:
 curl $VVEBUQ_RESTAPI -GET -d 'action=delete_run_data'
 ```
 Note that deleting data from a run automatically deletes the corresponding containers, which will not be retrievable.
+
+
+
+
+<br/><br/><br/><br/><br/>
+
+
+
+
+# Running VVeb.UQ at UKAEA
+An instance of the app is running at CCFE:<br/>
+http://vvebuq.apps.l<br/>
+You will need to be inside the CCFE network to access it, ie. either through VPN or through NoMachine connection.<br/>
+There is no specific port, so a session request would look like:
+```
+curl http://vvebuq.apps.l/php/login_session.php -GET -d "username=johnsmith"
+```
+Local runs are not allowed on this server, so all runs need to be done through Prominence.
+
+
+
+
+<br/><br/><br/><br/><br/>
+
+
+
+
+# Some more use-cases
+Additional use-cases are available in <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/</code><br/>
+
+### OpenMC
+An example of an OpenMC workshop has been adapted from<br/>
+https://github.com/ukaea/openmc_workshop<br/>
+To build the image, use these commands:
+```
+cd www/example_user_workflow/OpenMC/
+docker build -t username/openmc_workshop:latest .
+cd -
+```
+Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/OpenMC/input_mc.csv</code<br/>
+This will run the Task-4 of the OpenMC-workshop, while varying:<br/>
+- the number of mesh points in the simulations
+- the energy of the neutrons from the main neutron source
+- the number of particles in the simulation
+Upon retrieving the data, you can compare the output and the <code>tally_on_mesh.vtk</code> files.
