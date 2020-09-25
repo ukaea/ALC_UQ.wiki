@@ -391,4 +391,8 @@ ID      NAME               CREATED               STATUS      ELAPSED      IMAGE 
 40661   workdir_VVebUQ_5   2020-09-25 15:17:47   completed   0+00:04:01   your_username/vvuq_nektar:latest      
 40662   workdir_VVebUQ_6   2020-09-25 15:17:47   completed   0+00:04:01   your_username/vvuq_nektar:latest      
 [ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  640k    0  640k    0     0  40959      0 --:--:--  0:00:16 --:--:--  169k
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ 
 ```
