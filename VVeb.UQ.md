@@ -296,15 +296,16 @@ Local runs are not allowed on this server, so all runs need to be done through P
 # Some more use-cases
 Additional use-cases are available in <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/</code><br/>
 
+
 ### OpenMC
 An example of an OpenMC workshop has been adapted from<br/>
 https://github.com/ukaea/openmc_workshop<br/>
 To build the image, use these commands:
 ```
 cd www/example_user_workflow/OpenMC/
-docker build -t username/openmc_workshop:latest .
+docker build -t username/vvuq_openmc:latest .
 docker login -u username
-docker push username/openmc_workshop:latest
+docker push username/vvuq_openmc:latest
 cd -
 ```
 Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/OpenMC/input_mc.csv</code><br/>
@@ -316,3 +317,22 @@ This will run the Task-4 of the OpenMC-workshop, while varying:<br/>
 After retrieving the data, you can compare the output files and the <code>tally_on_mesh.vtk</code> files.<br/>
 Here is a presentation showing how to view the vtk files on Paraview:<br/>
 https://slides.com/openmc_workshop/neutronics_workshop#/16
+
+
+### Nektar++
+An example of a Nektar++ tutorial (the Advection-Diffusion) has been adapted from<br/>
+https://www.nektar.info/community/tutorials/<br/>
+To build the image, use these commands:
+```
+cd www/example_user_workflow/NektarPP/
+docker build -t username/vvuq_nektar:latest .
+docker login -u username
+docker push username/vvuq_nektar:latest
+cd -
+```
+Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP/input_mc.csv</code><br/>
+This will run the tutorial, while varying:<br/>
+- the advection speed of the blobs
+- the polynomial order (p) of the spectral-hp finite elements
+
+After retrieving the data, you can compare the output files and the last file simulation file <code>ADR_mesh_aligned_9.vtu</code> in Paraview or Vizit.
