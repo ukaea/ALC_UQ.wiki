@@ -309,5 +309,6 @@ Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/exa
 This will run the Task-4 of the OpenMC-workshop, while varying:<br/>
 - the number of mesh points in the simulations
 - the energy of the neutrons from the main neutron source
-- the number of particles in the simulation<br/>
-Upon retrieving the data, you can compare the output and the <code>tally_on_mesh.vtk</code> files.<br/>
+- the number of particles in the simulation
+
+After retrieving the data, you can compare the output files and the <code>tally_on_mesh.vtk</code> files.<br/>
