@@ -314,3 +314,5 @@ This will run the Task-4 of the OpenMC-workshop, while varying:<br/>
 - the number of particles in the simulation
 
 After retrieving the data, you can compare the output files and the <code>tally_on_mesh.vtk</code> files.<br/>
+Here is a presentation showing how to view the vtk files on Paraview:<br/>
+https://slides.com/openmc_workshop/neutronics_workshop#/16
