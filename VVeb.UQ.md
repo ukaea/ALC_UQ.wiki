@@ -336,3 +336,23 @@ This will run the tutorial, while varying:<br/>
 - the polynomial order (p) of the spectral-hp finite elements
 
 After retrieving the data, you can compare the output files and the last file simulation file <code>ADR_mesh_aligned_9.vtu</code> in Paraview or Vizit.
+
+
+<br/>
+For convenience, we provide here a full sequence of the commands to follow for this use-case:
+```
+[ stan@my-pc:~/Work ]$ mkdir VVebUQ_use_cases
+[ stan@my-pc:~/Work ]$ cd VVebUQ_use_cases/
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ git clone https://github.com/ukaea/ALC_UQ.git
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ cd ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP/
+[ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ docker build -t your_username/vvuq_nektar:latest .
+[ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ docker login -u your_username
+[ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ docker push your_username/vvuq_nektar:latest
+[ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ cd -
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl http://vvebuq.apps.l/php/login_session.php -GET -d "username=your_username"
+You already have a session running, please use this link for you rest-API calls:
+http://vvebuq.apps.l/176ef1586ebe64ec9c0bde995965fe91/rest_api.php
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ export VVEBUQ_RESTAPI=http://vvebuq.apps.l/176ef1586ebe64ec9c0bde995965fe91/rest_api.php
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -POST -d "action=launch_vvuq&selected_vvuq=dakota"
+
+```
