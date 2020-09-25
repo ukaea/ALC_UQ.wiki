@@ -382,5 +382,13 @@ ID      NAME               CREATED               STATUS   ELAPSED      IMAGE    
 Then, you'll need to wait until Prominence deploys and runs the jobs.<br/>
 After completion, you'll be able to download the run results.
 ```
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET -d "action=get_run_status"
+ID      NAME               CREATED               STATUS      ELAPSED      IMAGE                              CMD
+40657   workdir_VVebUQ_1   2020-09-25 15:17:43   completed   0+00:04:01   your_username/vvuq_nektar:latest      
+40658   workdir_VVebUQ_2   2020-09-25 15:17:43   completed   0+00:04:01   your_username/vvuq_nektar:latest      
+40659   workdir_VVebUQ_3   2020-09-25 15:17:45   completed   0+00:04:01   your_username/vvuq_nektar:latest      
+40660   workdir_VVebUQ_4   2020-09-25 15:17:45   completed   0+00:04:01   your_username/vvuq_nektar:latest      
+40661   workdir_VVebUQ_5   2020-09-25 15:17:47   completed   0+00:04:01   your_username/vvuq_nektar:latest      
+40662   workdir_VVebUQ_6   2020-09-25 15:17:47   completed   0+00:04:01   your_username/vvuq_nektar:latest      
 [ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
 ```
