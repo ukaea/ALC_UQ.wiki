@@ -377,9 +377,9 @@ ID      NAME               CREATED               STATUS   ELAPSED      IMAGE    
 40661   workdir_VVebUQ_5   2020-09-25 15:17:47   idle                  your_username/vvuq_nektar:latest      
 40662   workdir_VVebUQ_6   2020-09-25 15:17:47   idle                  your_username/vvuq_nektar:latest      
 ```
+
 Then, you'll need to wait until Prominence deploys and runs the jobs.<br/>
 After completion, you'll be able to download the run results.
 ```
-
 [ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
 ```
