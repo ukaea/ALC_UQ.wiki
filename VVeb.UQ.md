@@ -277,11 +277,11 @@ Note that deleting data from a run automatically deletes the corresponding conta
 
 # Running VVeb.UQ at UKAEA
 An instance of the app is running at CCFE:<br/>
-http://vvebuq.apps.l<br/>
+http://vvebuq.apps.l:8080<br/>
 You will need to be inside the CCFE network to access it, ie. either through VPN or through NoMachine connection.<br/>
 There is no specific port, so a session request would look like:
 ```
-curl http://vvebuq.apps.l/php/login_session.php -GET -d "username=johnsmith"
+curl http://vvebuq.apps.l:8080/php/login_session.php -GET -d "username=johnsmith"
 ```
 Local runs are not allowed on this server, so all runs need to be done through Prominence.
 
@@ -349,10 +349,36 @@ For convenience, we provide here a full sequence of the commands to follow for t
 [ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ docker login -u your_username
 [ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ docker push your_username/vvuq_nektar:latest
 [ stan@my-pc:~/Work/VVebUQ_use_cases/ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP ]$ cd -
-[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl http://vvebuq.apps.l/php/login_session.php -GET -d "username=your_username"
-You already have a session running, please use this link for you rest-API calls:
-http://vvebuq.apps.l/176ef1586ebe64ec9c0bde995965fe91/rest_api.php
-[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ export VVEBUQ_RESTAPI=http://vvebuq.apps.l/176ef1586ebe64ec9c0bde995965fe91/rest_api.php
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl http://vvebuq.apps.l:8080/php/login_session.php -GET -d "username=your_username"
+You now have a new session running, please use this link for you rest-API calls:
+http://vvebuq.apps.l:8080/1c103a3b7481d504e8d2ead811dac588/rest_api.php
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ export VVEBUQ_RESTAPI=http://vvebuq.apps.l:8080/1c103a3b7481d504e8d2ead811dac588/rest_api.php
 [ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -POST -d "action=launch_vvuq&selected_vvuq=dakota"
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -POST -d "action=request_prominence_token&selected_vvuq=dakota"
+Client registration successful
+To obtain a token, use a web browser to open the page https://host-130-246-215-158.nubes.stfc.ac.uk/device and enter the code XXYYZZ when requested
+Successfully retrieved token
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -F 'fileToUpload[]=@./ALC_UQ/VVeb.UQ/www/example_user_workflow/NektarPP/input_mc.csv'
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -POST -d \
+> "action=launch_run\
+> &docker_image_run=your_username/vvuq_nektar:latest\
+> &selected_vvuq=dakota\
+> &n_cpu=1\
+> &input_file_name=input_mc.csv\
+> &input_file_type=csv\
+> &use_prominence=false"
+Your job is being prepared for submission...
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET -d "action=get_run_status"
+ID      NAME               CREATED               STATUS   ELAPSED      IMAGE                              CMD
+40657   workdir_VVebUQ_1   2020-09-25 15:17:43   idle                  your_username/vvuq_nektar:latest      
+40658   workdir_VVebUQ_2   2020-09-25 15:17:43   idle                  your_username/vvuq_nektar:latest      
+40659   workdir_VVebUQ_3   2020-09-25 15:17:45   idle                  your_username/vvuq_nektar:latest      
+40660   workdir_VVebUQ_4   2020-09-25 15:17:45   idle                  your_username/vvuq_nektar:latest      
+40661   workdir_VVebUQ_5   2020-09-25 15:17:47   idle                  your_username/vvuq_nektar:latest      
+40662   workdir_VVebUQ_6   2020-09-25 15:17:47   idle                  your_username/vvuq_nektar:latest      
+```
+
+```
+[ stan@my-pc:~/Work/VVebUQ_use_cases ]$ curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
 
 ```
