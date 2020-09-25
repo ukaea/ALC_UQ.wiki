@@ -303,6 +303,8 @@ To build the image, use these commands:
 ```
 cd www/example_user_workflow/OpenMC/
 docker build -t username/openmc_workshop:latest .
+docker login -u username
+docker push username/openmc_workshop:latest
 cd -
 ```
 Then, you can run a VVebUQ job using the input file <code>ALC_UQ/VVeb.UQ/www/example_user_workflow/OpenMC/input_mc.csv</code><br/>
