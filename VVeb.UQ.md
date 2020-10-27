@@ -1,6 +1,7 @@
-This work was co-funded by the UKRI grant SBS IT18160 UKRI "Ada Lovelace Centre" Software Development, in collaboration with STFC, using IRIS computing resources.<br/>
+This work was co-funded by the UKRI grant SBS IT18160 UKRI "Ada Lovelace Centre" Software Development, in collaboration with STFC, using IRIS computing resources. This work was donc in collaboration with Prominence a H-2020 project, "EOSC-hub" (Horizon 2020 grant number 777536).<br/>
 https://www.digitalmarketplace.service.gov.uk/digital-outcomes-and-specialists/opportunities/7208 <br/>
 https://stfc.ukri.org/news-events-and-publications/features/ada-lovelace/ <br/>
+https://prominence-eosc.github.io/docs/
 
 
 # Installation of VVeb.UQ
