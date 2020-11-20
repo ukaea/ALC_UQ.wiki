@@ -58,7 +58,8 @@ Other datasets can be added with different names by repeating this procedure. It
 
 When the VVeb.UQ app is run, multiple instances of the users container will be spun up on cloud resources. These instances will be provided with updated versions of the above file with new sampled data. The second script must read this updated file and modify the code input files using the sampled data. The following example demonstrates reading the data above back into a dictionary so that it can be passed to the user code:
 
-Again import the DakotaFile class. This means that python directory from the ALC_UQ repository must be included in the users code container.
+Again import the DakotaFile class. This means that the python directory from the ALC_UQ repository must be included in the users code container.
+
 `from dakota_file import DakotaFile`
 
 Create an instance of the class and then read the NetCDF file into it:
@@ -75,6 +76,6 @@ The returned dictionary will contain both the 'means' and 'std_deviations' entri
 
 `new_data = var_dict['values']`
 
-For assistance with containerising a code or development of the coupling scripts needed to run the VVeb.UQ app, please contact either S. Pamela or J. Buchanan
+For assistance with containerising a code or development of the coupling scripts needed to run the VVeb.UQ app, please contact either S. Pamela or J. Buchanan.
 
 
