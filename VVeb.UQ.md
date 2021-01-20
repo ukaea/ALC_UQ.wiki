@@ -9,6 +9,10 @@ https://prominence-eosc.github.io/docs/
 This App enables to run a Docker Apache2-PHP server that can deploy other Docker containers.<br/>
 We embed Dakota as a container, which then deploys other containers for each job (instead of just parallelising with MPI).<br/>
 
+VVeb.UQ workflow:<br/>
+<img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/VVebUQ_workflow.png" width="1200">
+<br/>
+
 The `Dockerfile` of the main app was built by combining two other different cases, namely Apache2-PHP and Docker-in-Docker. The original Dockerfiles can be found in
 * Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
 * Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
