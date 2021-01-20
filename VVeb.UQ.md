@@ -10,6 +10,7 @@ This App enables to run a Docker Apache2-PHP server that can deploy other Docker
 We embed Dakota as a container, which then deploys other containers for each job (instead of just parallelising with MPI).<br/>
 
 VVeb.UQ workflow:<br/>
+<img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/VVebUQ_workflow.png" width="1200">
 <br/>
 
 The `Dockerfile` of the main app was built by combining two other different cases, namely Apache2-PHP and Docker-in-Docker. The original Dockerfiles can be found in
