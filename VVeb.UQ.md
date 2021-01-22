@@ -205,6 +205,7 @@ curl $VVEBUQ_RESTAPI -POST -d \
 &docker_image_run=username/vvuq_example:latest\
 &selected_vvuq=dakota\
 &n_cpu=3\
+&RAM=2\
 &input_file_name=input_mc.csv\
 &input_file_type=csv\
 &input_data_file_name=data_input.zip\
@@ -213,7 +214,8 @@ curl $VVEBUQ_RESTAPI -POST -d \
 where you will need to replace the corresponding entries for the parameters:<br/>
 `docker_image_run`: name of the user-code docker image<br/>
 `selected_vvuq`: name of the VVUQ app you want to use (either "dakota" or "easyvvuq")<br/>
-`n_cpu`: number of cores available on your machine (to launch many containers at once)<br/>
+`n_cpu`: number of cores for each instance of your workflow.<br/>
+`RAM`: size of RAM of each instance (only for Prominence)<br/>
 `input_file_name`: name of the input file containing the values and errors to be sampled<br/>
 `input_file_type`: can be either `csv` or `nc` (for netcdf).<br/>
 `input_data_file_name`: (optional) name of the zipped data input file containing additional inputs for your run (default="none").<br/>
