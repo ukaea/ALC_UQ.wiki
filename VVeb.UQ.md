@@ -244,7 +244,14 @@ curl $VVEBUQ_RESTAPI -GET -d "action=list_run_files"
 ```
 Here as well, as above, you can view older runs by using the optional tag <code>run_name</code>
 
-### Download run data
+### Get Download URLs for run data
+Specific to Prominence, this will retrieve URLs for each individual instance of a run, together with a bash script that loops through these URLs and executes the downloads. This enables the user to choose which instances to download, instead of retrieving 100's or 1000's of jobs at once, which can take a long time when running on remote clouds with Prominence. To get the URLs for the latest run, into a file named `run_URLs.zip`, use the command:
+```
+curl $VVEBUQ_RESTAPI -GET --output run_URLs.zip -d "action=get_download_urls"
+```
+Again, as above, you can download older runs by using the optional tag <code>run_name</code>
+
+### Download entire run data
 To download the entire data produced by the latest run, into a file named `run_data.zip`, use the command:
 ```
 curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
