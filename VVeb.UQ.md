@@ -256,7 +256,8 @@ To download the entire data produced by the latest run, into a file named `run_d
 ```
 curl $VVEBUQ_RESTAPI -GET --output run_data.zip -d "action=download_run"
 ```
-Again, as above, you can download older runs by using the optional tag <code>run_name</code>
+Again, as above, you can download older runs by using the optional tag <code>run_name</code><br/>
+Be aware that when using remote Clouds through Prominence, this can take a long time, depending on the size of your workflow and the amount of data. It is strongly recommended to use the <code>get_download_urls</code> option instead when using Prominence.
 
 ### Download selected files from run
 If you do not want to download the entire run, you can download only specific files and/or folders, using the following command:
