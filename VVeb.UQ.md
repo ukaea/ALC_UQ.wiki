@@ -121,7 +121,7 @@ You can access the web-page by going to:
 ```
 Once on the login page, you can request a new session with your username, and you will be given a link to your session. If you close the app and come back later, you can recover your session if using the same username. Here is a screenshot of what the web-front should look like:
 
-<img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot.png" width="1200">
+<img src="https://github.com/ukaea/ALC_UQ/blob/master/VVeb.UQ/www/Logos/VVebUQ_screenshot2.png" width="1200">
 
 
 
